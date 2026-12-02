@@ -1,4 +1,4 @@
-import {getInput, setOutput, setFailed} from '@actions/core';
+import {getInput, setFailed, setOutput} from '@actions/core';
 
 import {versionConstraintSearch} from './search';
 import {getMinMaxVersions} from './versions';

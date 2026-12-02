@@ -20,10 +20,13 @@ const mockTerraformVersions = {
 };
 
 beforeEach(() => {
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-    ok: true,
-    json: async () => mockTerraformVersions,
-  }));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => mockTerraformVersions,
+    }),
+  );
 });
 
 describe('Exact version constraint (=)', () => {
@@ -198,11 +201,14 @@ describe('Error handling', () => {
   });
 
   it('should throw when fetch returns non-ok response', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-      ok: false,
-      status: 503,
-      statusText: 'Service Unavailable',
-    }));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 503,
+        statusText: 'Service Unavailable',
+      }),
+    );
 
     await expect(getMinMaxVersions('>= 1.0.0')).rejects.toThrow(
       'Failed to fetch Terraform metadata: 503 Service Unavailable',
