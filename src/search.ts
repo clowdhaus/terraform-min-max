@@ -13,7 +13,7 @@ async function findTfFiles(dir: string): Promise<string[]> {
   for (const entry of entries) {
     const fullPath = join(dir, entry.name);
     if (entry.isDirectory() && entry.name !== 'node_modules' && entry.name !== '.terraform') {
-      results.push(...await findTfFiles(fullPath));
+      results.push(...(await findTfFiles(fullPath)));
     } else if (entry.isFile() && entry.name.endsWith('.tf')) {
       results.push(fullPath);
     }

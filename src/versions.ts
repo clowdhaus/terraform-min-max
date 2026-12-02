@@ -32,9 +32,9 @@ export function convertTerraformConstraint(constraint: string): string {
 
   return constraint.replace(pessimistic, (_match, major, minor, patch) => {
     if (patch !== undefined) {
-      return `>=${major}.${minor}.${patch} <${major}.${parseInt(minor) + 1}.0`;
+      return `>=${major}.${minor}.${patch} <${major}.${Number.parseInt(minor, 10) + 1}.0`;
     }
-    return `>=${major}.${minor}.0 <${parseInt(major) + 1}.0.0`;
+    return `>=${major}.${minor}.0 <${Number.parseInt(major, 10) + 1}.0.0`;
   });
 }
 

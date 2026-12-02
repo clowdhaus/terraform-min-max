@@ -54,10 +54,7 @@ describe('versionConstraintSearch', () => {
 
   it('should filter out wrappers directories', async () => {
     // Root dir has versions.tf and wrappers/
-    mockReaddir.mockResolvedValueOnce([
-      dirent('versions.tf', 'file'),
-      dirent('wrappers', 'dir'),
-    ] as never);
+    mockReaddir.mockResolvedValueOnce([dirent('versions.tf', 'file'), dirent('wrappers', 'dir')] as never);
     // wrappers/ has versions.tf
     mockReaddir.mockResolvedValueOnce([dirent('versions.tf', 'file')] as never);
 
@@ -71,10 +68,7 @@ describe('versionConstraintSearch', () => {
 
   it('should pick shortest path when multiple files match', async () => {
     // Root has modules/ dir and versions.tf
-    mockReaddir.mockResolvedValueOnce([
-      dirent('modules', 'dir'),
-      dirent('versions.tf', 'file'),
-    ] as never);
+    mockReaddir.mockResolvedValueOnce([dirent('modules', 'dir'), dirent('versions.tf', 'file')] as never);
     // modules/ has versions.tf
     mockReaddir.mockResolvedValueOnce([dirent('versions.tf', 'file')] as never);
 
